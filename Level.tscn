@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b8lv0xq1n2k4m"]
+
+[ext_resource type="Script" uid="uid://bncg1efnidyar" path="res://Level.cs" id="0_level"]
+[ext_resource type="Shader" uid="uid://c58wlbtj2kv0g" path="res://checker.gdshader" id="1_checker"]
+[ext_resource type="Script" uid="uid://bmwju5ofeg4s5" path="res://ExampleFactory.cs" id="2_example"]
+[ext_resource type="PackedScene" uid="uid://diavdybjoyl48" path="res://player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://BuildController.cs" id="4_build"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_checker"]
+shader = ExtResource("1_checker")
+shader_parameter/color_a = Color(0.16, 0.16, 0.19, 1)
+shader_parameter/color_b = Color(0.21, 0.21, 0.25, 1)
+shader_parameter/cell = 64.0
+
+[node name="Level" type="Node2D" unique_id=1437859620]
+script = ExtResource("0_level")
+
+[node name="Background" type="Polygon2D" parent="." unique_id=365086338]
+z_index = -1
+material = SubResource("ShaderMaterial_checker")
+polygon = PackedVector2Array(-2048, -2048, 2048, -2048, 2048, 2048, -2048, 2048)
+
+[node name="ExampleFactory" type="Node2D" parent="." unique_id=1251901624]
+script = ExtResource("2_example")
+
+[node name="Player" parent="." unique_id=813084342 instance=ExtResource("3_player")]
+
+[node name="BuildController" type="Node" parent="."]
+script = ExtResource("4_build")
