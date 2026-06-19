@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://b8lv0xq1n2k4m"]
+[gd_scene format=3 uid="uid://c17f5mdsejbe3"]
 
-[ext_resource type="Script" uid="uid://bncg1efnidyar" path="res://Level.cs" id="0_level"]
-[ext_resource type="Shader" uid="uid://c58wlbtj2kv0g" path="res://checker.gdshader" id="1_checker"]
-[ext_resource type="Script" uid="uid://bmwju5ofeg4s5" path="res://ExampleFactory.cs" id="2_example"]
-[ext_resource type="PackedScene" uid="uid://diavdybjoyl48" path="res://player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://Level.cs" id="0_level"]
+[ext_resource type="Shader" path="res://checker.gdshader" id="1_checker"]
+[ext_resource type="Script" path="res://ExampleFactory.cs" id="2_example"]
+[ext_resource type="PackedScene" uid="uid://cdj2nrgc7utev" path="res://player.tscn" id="3_player"]
 [ext_resource type="Script" path="res://BuildController.cs" id="4_build"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_checker"]
@@ -24,6 +24,7 @@ polygon = PackedVector2Array(-2048, -2048, 2048, -2048, 2048, 2048, -2048, 2048)
 script = ExtResource("2_example")
 
 [node name="Player" parent="." unique_id=813084342 instance=ExtResource("3_player")]
+Speed = null
 
-[node name="BuildController" type="Node" parent="."]
+[node name="BuildController" type="Node" parent="." unique_id=70167884]
 script = ExtResource("4_build")

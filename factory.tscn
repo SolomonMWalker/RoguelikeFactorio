@@ -1,10 +1,10 @@
-[gd_scene format=3 uid="uid://cxndnhod428lu"]
+[gd_scene format=3 uid="uid://beiaytul0p5y1"]
 
 [ext_resource type="Script" path="res://FactoryContainer.cs" id="1_factory"]
 
-[node name="Factory" type="Node2D"]
+[node name="Factory" type="Node2D" unique_id=978795786]
 script = ExtResource("1_factory")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1668262706]
 position = Vector2(256, 128)
 zoom = Vector2(1.2, 1.2)

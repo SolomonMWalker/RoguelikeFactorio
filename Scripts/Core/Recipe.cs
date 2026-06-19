@@ -6,10 +6,10 @@ public class Recipe
 	public ResourceType Out;
 	public int Ticks;
 
-	public static readonly Recipe IronPlate = new()
+	public static readonly Recipe IronBar = new()
 	{
-		In = new() { { ResourceType.IronOre, 2 } },
-		Out = ResourceType.IronPlate,
+		In = new() { { ResourceType.IronOre, 1 }, { ResourceType.Coal, 1 } },
+		Out = ResourceType.IronBar,
 		Ticks = 8,
 	};
 }

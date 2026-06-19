@@ -29,8 +29,10 @@ public partial class Player : CharacterBody2D
 		Velocity = direction * Speed;
 		MoveAndSlide();
 
-		// Up vector (-Y) faces the mouse; +PI/2 because rotation 0 points +X.
-		Rotation = (GetGlobalMousePosition() - GlobalPosition).Angle() + Mathf.Pi / 2;
+		// Face the movement direction; keep last facing when idle.
+		// +PI/2 because rotation 0 points +X but the sprite's up is -Y.
+		if (direction != Vector2.Zero)
+			Rotation = direction.Angle() + Mathf.Pi / 2;
 
 		// Ease the camera zoom toward the target set by the mouse wheel.
 		float z = Mathf.Lerp(_camera.Zoom.X, _targetZoom, (float)delta * ZoomLerp);

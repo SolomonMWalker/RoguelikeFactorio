@@ -13,7 +13,7 @@ public class Belt : Building
 
 	public Belt(Dir facing) => _facing = facing;
 
-	public override bool TryInsert(ResourceType type)
+	public override bool TryInsert(ResourceType type, Vector2I cell)
 	{
 		if (_items.Any(i => i.pos < Spacing)) return false; // entry blocked
 		_items.Add((type, 0f));
@@ -32,8 +32,9 @@ public class Belt : Building
 
 		if (_items.Count > 0 && _items[0].pos >= 1f)
 		{
-			var next = f.At(Cell + FactoryContainer.DirCell(_facing));
-			if (next != null && next.TryInsert(_items[0].type))
+			var target = Cell + FactoryContainer.DirCell(_facing);
+			var next = f.At(target);
+			if (next != null && next.TryInsert(_items[0].type, target))
 				_items.RemoveAt(0);
 		}
 	}
